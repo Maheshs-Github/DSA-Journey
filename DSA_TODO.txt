@@ -4,4 +4,4 @@ okay  let's understand what is the package
 
 
 -Where to start from next
-1. Max remove solve it , dry Run and then Stack approach
+1. No of Diff.. Notes 

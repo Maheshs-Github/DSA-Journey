@@ -34,9 +34,13 @@ public class NoOfDiffNumbersInString {
   for (int i = 0; i < str.length(); i++) {
       System.out.println("for i: "+i+" char: "+str.charAt(i)+" s1: "+s1+" a1: "+a1);
     if(Character.isDigit(str.charAt(i))){
-      if(s1.length()<1 && str.charAt(i)=='0'){
-        continue;
-      }
+      // if(s1.length()<1 && str.charAt(i)=='0'){
+      //   continue;
+      // }
+      if(s1.length()<1 && str.charAt(i)=='0' &&
+   i+1 < str.length() && Character.isDigit(str.charAt(i+1))){
+    continue;
+}
       s1.append(str.charAt(i));
 
     }

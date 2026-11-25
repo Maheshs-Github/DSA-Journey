@@ -4,4 +4,4 @@ okay  let's understand what is the package
 
 
 -Where to start from next
-1. No of Diff.. Notes 
+1. Valid Words in Sentense 

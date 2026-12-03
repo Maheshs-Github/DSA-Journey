@@ -1,23 +1,42 @@
 public class MaxConsecutiveOnes {
   public static int maxConsOnes(int[] a,int flips){
-    int left=0,zeroCount=0,maxOnes=0;
+    // int left=0,zeroCount=0,maxOnes=0;
+    // for(int right=0;right<a.length;right++){
+    //   if(a[right]==0)
+    //     zeroCount++;
+    //   while(zeroCount>flips){
+    //     if(a[left]==0)
+    //       zeroCount--;
+    //     left++;
+    //   }
+    //   if(right-left+1>maxOnes)
+    //     maxOnes=right-left+1;
+      
+    // }
+    // return maxOnes;
+
+    // 
+    // Let's REVISE
+    int zeroCounts=0,left=0,maxLen=0;
     for(int right=0;right<a.length;right++){
       if(a[right]==0)
-        zeroCount++;
-      while(zeroCount>flips){
-        if(a[left]==0)
-          zeroCount--;
+        zeroCounts++;
+      while(zeroCounts>flips){
+        System.out.println("hello");
+        if(a[left]==0){
+          zeroCounts--;
+        }
         left++;
       }
-      if(right-left+1>maxOnes)
-        maxOnes=right-left+1;
-      
+      System.out.println("right: "+right+" left: "+left+" zeroCounts: "+zeroCounts+" maxLen: "+maxLen);
+      if(right-left+1 >maxLen)
+        maxLen=right-left+1;
     }
-    return maxOnes;
+    return  maxLen;
   }
     public static void main(String[] args) {
-    // int ans=maxConsOnes(new int[]{1,1,1,0,0,0,1,1,1,1,0},2); //6
-    int ans=maxConsOnes(new int[]{0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1},3); //10
+    int ans=maxConsOnes(new int[]{1,1,1,0,0,0,1,1,1,1,0},2); //6
+    // int ans=maxConsOnes(new int[]{0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1},3); //10
     System.out.println("ans: "+ans);
   }
   

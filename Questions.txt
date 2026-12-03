@@ -1,0 +1,205 @@
+Introduce yourself
+
+
+------------------------------
+✅ SAMPLE ANSWER: “Hi, I’m [name]. I’m learning web development and have worked with HTML, CSS, JavaScript, and [projects or experience]. I enjoy building useful websites and learning new tools.”
+
+HTML:
+how u will make the website responsive 
+
+
+------------------------------
+✅ SAMPLE ANSWER: I use flexible layouts, media queries, relative units, and responsive images, then check the page at different screen sizes.
+are familir with Semantic HTML, which tags, why used 
+
+
+------------------------------
+✅ SAMPLE ANSWER: Yes. Tags like header, nav, main, section, article, and footer describe page structure and help browsers, search engines, and assistive technology understand it.
+can u tell m wbout head and body tag 
+
+
+------------------------------
+✅ SAMPLE ANSWER: The head contains page information and linked resources, such as the title, metadata, and CSS. The body contains content displayed on the page.
+, do u know about attributes, any common attributes for almost all the html elements 
+
+
+------------------------------
+✅ SAMPLE ANSWER: Attributes give an element extra information or settings. Common global attributes include id, class, style, title, and data-*.
+any meta attributes 
+
+
+------------------------------
+✅ SAMPLE ANSWER: Common meta tags set character encoding, viewport behavior, and page description. The viewport tag helps the page display correctly on mobile.
+
+
+CSS:
+what is a box-model , what is a box-sizing, border-box , 
+
+
+------------------------------
+✅ SAMPLE ANSWER: The box model has content, padding, border, and margin. With box-sizing: border-box, the declared width and height include padding and border.
+display: none vs visibility: hidden vs opacity: 0? Layout space, accessibility, clickability.
+
+
+------------------------------
+✅ SAMPLE ANSWER: display: none removes the element and its space. visibility: hidden keeps the space but hides it. opacity: 0 makes it transparent and it still occupies space; it may still receive clicks and remain accessible.
+what is css, wht cascading means, do u know abou the specifity , give example 
+
+
+------------------------------
+✅ SAMPLE ANSWER: CSS styles HTML. The cascade chooses between matching rules using importance, specificity, and source order. An ID selector is generally more specific than a class selector.
+do u know z-index , i have applied z-index , why might be the reason it might not be working 
+
+
+------------------------------
+✅ SAMPLE ANSWER: z-index controls stacking order. It can seem ineffective when an element is in a different stacking context or when positioning and other stacking rules affect it.
+
+what is img tag, any attributes , Your image overflows its container on mobile. Fix it? max-width: 100%; height: auto;
+
+
+------------------------------
+✅ SAMPLE ANSWER: The img tag embeds an image. Common attributes include src, alt, width, and height. max-width: 100%; height: auto; keeps it responsive.
+do u know Pseudo-class vs pseudo-element?
+
+
+------------------------------
+✅ SAMPLE ANSWER: A pseudo-class selects an element in a state, like :hover. A pseudo-element styles part of an element or generated content, like ::before.
+
+do u know , flex vs grid, how do u center the div 
+
+
+------------------------------
+✅ SAMPLE ANSWER: Flexbox suits one-dimensional layouts; Grid handles rows and columns together. To center with Flexbox, use display: flex; justify-content: center; align-items: center; on the parent.
+
+div vs span ,what is div tag , if i have told u to make the faq section , how would write the html tags , which tags will u use 
+
+
+------------------------------
+✅ SAMPLE ANSWER: div is a generic block container; span is an inline container. For an FAQ, I would use section, a heading, and article elements with a question heading and answer. details and summary work for expandable answers.
+
+
+Git & GitHub 
+do u know about git and GitHub , what is use of it , who created git , could u tell m github lifecycle (all stages )
+
+
+------------------------------
+✅ SAMPLE ANSWER: Git tracks code changes and was created by Linus Torvalds. GitHub hosts Git repositories and supports collaboration. A common flow is clone or pull, create a branch, edit, stage, commit, push, open a pull request, review, merge, and pull the latest changes.
+
+
+
+
+
+JS:
+what is hoisting ,  do u know var ,let , const , 
+Here's one short example that covers all three:
+
+js
+if (true) {
+  var a = 1;
+  let b = 2;
+  const c = 3;
+}
+
+console.log(a); // 1
+console.log(b); // ReferenceError
+console.log(c); // ReferenceError
+
+What it shows: var ignores block scope and leaks out of the if. let and const stay inside the { }.
+
+Follow-up to ask the candidate:
+
+js
+const user = { name: "Ravi" };
+user.name = "Amit";   // works or error?
+user = {};            // works or error?
+
+First line works, second throws a TypeError. const locks the variable binding, not the object's contents.
+
+And one more for hoisting:
+
+js
+console.log(x); // undefined
+var x = 5;
+
+console.log(y); // ReferenceError
+let y = 5;
+
+var is hoisted and set to undefined. let is hoisted too but sits in the temporal dead zone until its line runs.
+
+
+What are the data types in JS? Primitives (string, number, boolean, null, undefined, symbol, bigint) vs objects.
+
+
+------------------------------
+✅ SAMPLE ANSWER: JavaScript has seven primitive types: string, number, boolean, null, undefined, symbol, and bigint. Objects include arrays and functions.
+
+== vs ===? Type coercion
+
+console.log(5 == "5");    // true
+console.log(5 === "5");   // false
+
+console.log(0 == false);      // true
+console.log(0 === false);     // false
+
+console.log("" == false);     // true
+console.log(null == undefined);   // true
+console.log(null === undefined);  // false
+
+
+What are truthy and falsy values?
+
+
+------------------------------
+✅ SAMPLE ANSWER: Truthy values act like true in a condition. Falsy values are false, 0, -0, 0n, empty string, null, undefined, and NaN. Empty arrays and objects are truthy.
+
+u have done task of backend ?, how did u delete or update the task 
+
+
+------------------------------
+✅ SAMPLE ANSWER: I would identify the task by ID, validate the request and permissions, then update or delete it in the database. I would use an API route such as PATCH or PUT for updates and DELETE for deletion, returning a clear response.
+
+map vs forEach vs filter vs reduce? Return values and use cases.
+
+
+------------------------------
+✅ SAMPLE ANSWER: map returns a transformed array; forEach runs a callback and returns undefined; filter returns matching items in a new array; reduce combines items into one result, such as a sum.
+
+
+What is a promise? Its three states? Pending, fulfilled, rejected.
+
+
+------------------------------
+✅ SAMPLE ANSWER: A Promise represents the eventual result of asynchronous work. It starts pending and then becomes fulfilled with a value or rejected with an error.
+
+
+async/await vs .then()? Same thing, cleaner syntax. How do you handle errors in each? (try/catch vs .catch())
+
+
+------------------------------
+✅ SAMPLE ANSWER: Both work with Promises. async/await uses try/catch for errors; .then() chains commonly handle errors with .catch().
+What prints first?
+js
+    console.log("1");
+    setTimeout(() => console.log("2"), 0);
+    Promise.resolve().then(() => console.log("3"));
+    console.log("4");
+Answer: `1 4 3 2`. Microtasks run before timers. A strong answer here shows they understand the event loop.
+
+
+
+
+
+
+TypeScript - 
+are familir with TS , what is TS , why use TS when we have JS
+
+
+------------------------------
+✅ SAMPLE ANSWER: TypeScript adds static types to JavaScript. It helps catch mistakes earlier, improves editor support, and makes larger projects easier to maintain. It compiles to JavaScript.
+
+express- 
+A user opens your site, clicks "Login". Walk me through everything that happens until they see their dashboard
+
+
+------------------------------
+✅ SAMPLE ANSWER: The browser sends the login form to the server. Express validates the input, checks credentials in the database, and creates a session or token. The browser requests the dashboard; the server verifies the session, gets the needed data, and returns it for display.

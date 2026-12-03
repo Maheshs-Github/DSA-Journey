@@ -1,24 +1,41 @@
 public class LongestSubArrayAfterDeleting1 {
   public static int arrayAfterDeletion(int[] a){
-    int left=0,zeroCount=0,maxSize=0;
-    for (int right = 0; right < a.length; right++) {
+    // int left=0,zeroCount=0,maxSize=0;
+    // for (int right = 0; right < a.length; right++) {
+    //   if(a[right]==0)
+    //     zeroCount++;
+    //   while(zeroCount>1){
+    //     if(a[left]==0)
+    //       zeroCount--;
+    //     left++;
+    //   }
+    //   if(right-left+1>maxSize)
+    //   maxSize=right-left+1;
+        
+    // }
+    // return (maxSize==0?0:maxSize-1);
+
+    // 
+    // Let's REVISE 
+    int zeroCounts=0,left=0,maxLen=0;
+    for(int right=0;right<a.length;right++){
       if(a[right]==0)
-        zeroCount++;
-      while(zeroCount>1){
+        zeroCounts++;
+      while(zeroCounts>1){
         if(a[left]==0)
-          zeroCount--;
+          zeroCounts--;
         left++;
       }
-      if(right-left+1>maxSize)
-      maxSize=right-left+1;
-        
+      if(right-left+1 > maxLen)
+        maxLen=right-left+1;
     }
-    return (maxSize==0?0:maxSize-1);
+    return (maxLen==0?0:maxLen-1);
+
   }
   
     public static void main(String[] args) {
-    // int ans=arrayAfterDeletion(new int[]{1,1,0,1});//3
-    int ans=arrayAfterDeletion(new int[]{1,1,1});//3
+    int ans=arrayAfterDeletion(new int[]{1,1,0,1});//3
+    // int ans=arrayAfterDeletion(new int[]{1,1,1});//2
     System.out.println("ans: "+ans);
   }
 }

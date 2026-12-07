@@ -9,7 +9,7 @@ public class FibonaciRec {
     FibonaciRec f=new FibonaciRec();
     int no=7;
    int ans= f.fibo(no);
-   System.out.println("Ans: "+ans);
+   System.out.println("Ans: "+ans); //13
   }
   
 }

@@ -3,29 +3,49 @@ import java.util.Arrays;
 
 public class Tribonnaci {
 
-    public static int tribonacci(int n) {
-        int[] dp = new int[n + 1];
-        Arrays.fill(dp, -1);
-        return fibo(n, dp);
-    }
+    // public static int tribonacci(int n) {
+    //     int[] dp = new int[n + 1];
+    //     Arrays.fill(dp, -1);
+    //     return fibo(n, dp);
+    // }
 
-    public static int fibo(int n, int[] dp) {
-        if (n <= 1) {
+    // public static int fibo(int n, int[] dp) {
+    //     if (n <= 1) {
+    //         return n;
+    //     }
+    //     if (n == 2) {
+    //         return 1;
+    //     }
+    //     if (dp[n] != -1) {
+    //         return dp[n];
+    //     }
+    //     dp[n] = fibo(n - 1, dp) + fibo(n - 2, dp) + fibo(n - 3, dp);
+    //     return dp[n];
+    // }
+
+    // 
+    // LET"S REVISE
+    public static int tribonacci(int n){
+        int[] dp=new int[n+1];
+        Arrays.fill(dp,-1);
+        return trifib(dp,n);
+    }
+    public static int trifib(int[] dp,int n){
+        if(n<=1)
             return n;
-        }
-        if (n == 2) {
+        if(n==2)
             return 1;
-        }
-        if (dp[n] != -1) {
-            return dp[n];
-        }
-        dp[n] = fibo(n - 1, dp) + fibo(n - 2, dp) + fibo(n - 3, dp);
+        if(dp[n]!=-1)
+            return  dp[n];
+        dp[n]=trifib(dp, n-1)+trifib(dp, n-2)+trifib(dp, n-3);
         return dp[n];
+
     }
 
     public static void main(String[] args) {
 
-        int ans = tribonacci(4);//4
+        // int ans = tribonacci(4);//4
+        int ans = tribonacci(25);//4
         System.out.println("ans: " + ans);
     }
 }

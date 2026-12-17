@@ -212,3 +212,68 @@ public class ClimbingStairs {
 // **Key takeaway:** Climbing Stairs is Fibonacci-style DP. The important new concept isn't the formula; it's learning to store and reuse previously calculated answers.
 
 // Next, we'll try a problem where the transition is slightly different from Fibonacci, so you can learn how to identify the DP formula yourself.
+
+
+
+
+
+
+
+
+
+
+
+
+// We don't directly calculate the final answer. We define smaller problems using base cases, and recursively build the answer from those smaller results.
+
+// And you've noticed another important difference between Climbing Stairs and House Robber: the direction in which we define the problem.
+
+// Let's make reusable notes.
+// 1. Climbing Stairs – Fibonacci-style DP
+// Problem: Find the number of distinct ways to climb n stairs when we can take either 1 or 2 steps.
+// Understanding the logic
+// We know the answers for smaller problems:
+// Steps	Number of ways
+// 1	1
+// 2	2
+// 3	3
+// 4	5
+// 5	8
+// We build bigger answers using smaller answers.
+
+// For example:
+// \[
+// ways(3) = ways(2) + ways(1) = 2+1=3
+// \]
+
+// \[
+// ways(4) = ways(3) + ways(2) = 3+2=5
+// \]
+
+// Recursion direction
+// n → Base cases → Build answer
+// Start
+// stairs(4)
+
+// stairs(3) + stairs(2)
+
+// stairs(2) + stairs(1)
+// Base cases
+// 2 + 1
+
+// Build back: stairs(3) = 3 → stairs(4) = 5
+
+// DP state and transition
+// - dp[i] = number of ways to reach exactly step i.
+// - Base cases: ways(1) = 1, ways(2) = 2.
+// - Transition:
+// \[
+// dp[i] = dp[i-1] + dp[i-2]
+// \]
+
+// - Direction: Start from n, recursively go towards smaller values, then build answers while returning.
+// Pattern identification
+// When a problem asks for the number of ways to reach a position, check:
+// - Can we reach the current position through multiple previous positions?
+// - Can we add the number of ways from those positions?
+// If yes, it may be a counting DP problem.

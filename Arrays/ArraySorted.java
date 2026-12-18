@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-import java.util.Arrays;
 
 public class ArraySorted {
   // public boolean isSorted(ArrayList<Integer> a)
@@ -16,16 +14,27 @@ public class ArraySorted {
 
 // 
   // REVISION
-  public boolean isSorted(int[] a){
-    for (int i = 0; i < a.length-1; i++) {
-    if(a[i]>a[i+1])   
-      return false;
+  // public boolean isSorted(int[] a){
+  //   for (int i = 0; i < a.length-1; i++) {
+  //   if(a[i]>a[i+1])   
+  //     return false;
+  //   }
+  //   return true;
+  // }
+
+  // 
+  // LET"S REVISE AGAIN 
+  public boolean  isSorted(int[] a){
+    for(int i=0;i<a.length-1;i++){
+      if(a[i]>a[i+1])
+        return  false;
     }
     return true;
   }
   public static void main(String[] args) {
     ArraySorted s=new ArraySorted();
-    int[] a={1,2,7,4,5};
+    // int[] a={1,2,7,4,5}; //false
+    int[] a={1,2,3,4,5}; //true
     // ArrayList<Integer> al=new ArrayList<>(Arrays.asList(1, 2, 3, 1, 5));
     // al.add(a);
     // boolean ans=s.isSorted(a);
